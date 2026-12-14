@@ -1,0 +1,32 @@
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: vehicle-web
+    ports:
+      - "8080:5000"
+    depends_on:
+      - cars-api
+      - bikes-api
+    networks:
+      - vehicle-network
+
+  cars-api:
+    build: ./cars-api
+    container_name: cars-api
+    ports:
+      - "5001:5001"
+    networks:
+      - vehicle-network
+
+  bikes-api:
+    build: ./bikes-api
+    container_name: bikes-api
+    ports:
+      - "5002:5002"
+    networks:
+      - vehicle-network
+
+networks:
+  vehicle-network:
+    driver: bridge

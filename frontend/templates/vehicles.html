@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #173d65;
+        }
+
+        .vehicles {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 280px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0002;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>{{ title }}</h1>
+
+    <div class="vehicles">
+
+        {% for vehicle in vehicles %}
+
+        <div class="card">
+
+            {% if title == "Car Collection" %}
+                <img src="{{ url_for('static', filename='images/car' ~ vehicle.id ~ '.jpg') }}" alt="{{ vehicle.name }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='images/bike' ~ vehicle.id ~ '.jpg') }}" alt="{{ vehicle.name }}">
+            {% endif %}
+
+            <h2>{{ vehicle.name }}</h2>
+            <h3>{{ vehicle.model }}</h3>
+            <p>{{ vehicle.type }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
